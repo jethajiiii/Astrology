@@ -139,13 +139,13 @@ const Footer = () => {
             className="text-[11px] font-medium tracking-[0.5px]"
           />
 
-          <GlareHover className="rounded-none" glareOpacity={0.25}>
+          <GlareHover className="rounded-full -mr-4" glareOpacity={0.25}>
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.5px] text-[#8b847a] hover:text-textDark transition-colors px-3 py-2 border border-[#e6e1d6] hover:border-[#12100e] relative z-0"
+              className="w-14 h-14 rounded-full border border-[#cbc5ba] flex items-center justify-center text-[18px] text-[#8b847a] hover:bg-textDark hover:border-textDark hover:text-[#f7f4eb] transition-all duration-300 relative z-0"
               aria-label="Scroll to top"
             >
-              ↑ Top
+              ↑
             </button>
           </GlareHover>
         </div>
