@@ -1,0 +1,28 @@
+.ticker-container {
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 0;
+  overflow: hidden;
+  display: flex;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.3333%); }
+}
+
+.ticker-content {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  gap: 48px;
+  padding-left: 48px;
+}
+
+.ticker-item {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #978F85;
+}
