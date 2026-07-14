@@ -177,6 +177,7 @@ const Instruments = () => {
   const containerRef = useRef(null);
   const leftRef = useRef(null);
   const rightRef = useRef(null);
+  const linesRef = useRef([]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -196,6 +197,23 @@ const Instruments = () => {
     tl.to(leftRef.current, { x: 0, opacity: 1, ease: 'power2.out' }, 0)
       .to(rightRef.current, { x: 0, opacity: 1, ease: 'power2.out' }, 0);
 
+    // Un-scrubbed blast-in for the huge text
+    gsap.fromTo(
+      linesRef.current,
+      { y: '110%' },
+      {
+        y: '0%', 
+        duration: 1.2, 
+        ease: 'expo.out', 
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 80%',
+          once: true
+        }
+      }
+    );
+
     return () => {
       if (tl.scrollTrigger) tl.scrollTrigger.kill();
       tl.kill();
@@ -207,13 +225,18 @@ const Instruments = () => {
       {/* Header */}
       <div className="max-w-[1200px] mx-auto px-10 md:px-16 pt-20 pb-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-end border-b border-[#e6e1d6] overflow-hidden">
         <div ref={leftRef}>
-          <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#c87941] mb-4">✦ The Instruments</p>
-          <SplitHeading
-            lines={['Five', 'instruments,', 'one sky.']}
-            weights={['black', 'light', 'italic']}
-            size="section"
-            trigger="scroll"
-          />
+          <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#c87941] mb-6">✦ The Instruments</p>
+          <h2 className="font-sans font-bold text-[60px] lg:text-[72px] leading-[0.85] tracking-tighter uppercase text-textDark flex flex-col items-start mb-6 w-full -ml-2">
+            <span className="overflow-hidden inline-block pb-2 self-start mr-10">
+              <span ref={el => linesRef.current[0] = el} className="inline-block">FIVE</span>
+            </span>
+            <span className="overflow-hidden inline-block pb-2 self-center -ml-4">
+              <span ref={el => linesRef.current[1] = el} className="inline-block">INSTRUMENTS.</span>
+            </span>
+            <span className="overflow-hidden inline-block pb-2 self-end mr-6">
+              <span ref={el => linesRef.current[2] = el} className="inline-block">ONE SKY.</span>
+            </span>
+          </h2>
         </div>
         <div ref={rightRef}>
           <p className="text-[15px] font-light text-[#645e57] leading-relaxed max-w-sm lg:ml-auto">

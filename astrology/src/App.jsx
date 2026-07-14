@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './App.css';
 import Navbar from './components/Navbar';
 import Ticker from './components/Ticker';
@@ -13,6 +13,7 @@ import FAQ from './components/FAQ';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
+import { initSmoothScroll } from './utils/smoothScroll';
 
 const SectionDivider = () => (
   <div className="w-full bg-background px-8 md:px-16">
@@ -21,6 +22,10 @@ const SectionDivider = () => (
 );
 
 function App() {
+  useEffect(() => {
+    initSmoothScroll();
+  }, []);
+
   return (
     <div className="app-container">
       <ScrollProgress />

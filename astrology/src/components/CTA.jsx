@@ -35,6 +35,7 @@ const askItems = [
 
 const CTA = () => {
   const sectionRef = useRef(null);
+  const linesRef = useRef([]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -42,6 +43,18 @@ const CTA = () => {
         rotation: 360, duration: 180, repeat: -1, ease: 'none',
         transformOrigin: '50% 50%'
       });
+
+      gsap.fromTo(
+        linesRef.current,
+        { y: '110%' },
+        { 
+          y: '0%', 
+          duration: 1.2, 
+          ease: 'expo.out', 
+          stagger: 0.15,
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 85%', once: true }
+        }
+      );
 
       gsap.from('.cta-elem', {
         y: 40, opacity: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
@@ -103,15 +116,16 @@ const CTA = () => {
 
       {/* Main Content */}
       <div className="relative z-10 text-center flex flex-col items-center max-w-[800px] px-8">
-        
-        <SplitHeading
-          lines={['Your Chart is', 'Already Waiting.']}
-          weights={['light', 'italic']}
-          size="section"
-          trigger="scroll"
-          className="cta-elem items-center text-center mb-12"
-        />
-
+        <h2 className="font-sans font-bold text-[60px] md:text-[80px] lg:text-[100px] leading-[0.85] tracking-tighter uppercase text-textDark flex flex-col items-center mb-12 w-full z-10 relative">
+          <span className="overflow-hidden inline-block pb-2 self-start ml-[5%] md:ml-[15%]">
+            <span ref={el => linesRef.current[0] = el} className="inline-block">YOUR CHART</span>
+          </span>
+          <span className="overflow-hidden inline-block pb-2 self-end mr-[5%] mt-1">
+            <span ref={el => linesRef.current[1] = el} className="inline-flex items-center gap-4">
+              IS <span className="text-[#c87941]">WAITING.</span>
+            </span>
+          </span>
+        </h2>
         {/* Action Buttons + Explore together in one group */}
         <div className="cta-elem flex flex-col items-center gap-6 mb-8">
           <div className="flex flex-col sm:flex-row items-start justify-center gap-6">

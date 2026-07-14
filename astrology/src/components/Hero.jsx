@@ -1,9 +1,21 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import GlareHover from './GlareHover';
 import SplitHeading from './SplitHeading';
 import { motion } from 'framer-motion';
+import { gsap } from 'gsap';
 
 const Hero = () => {
+  const linesRef = useRef([]);
+
+  useEffect(() => {
+    // GSAP line-by-line stagger from bottom
+    gsap.fromTo(
+      linesRef.current,
+      { y: '110%' },
+      { y: '0%', duration: 1.2, ease: 'expo.out', stagger: 0.15, delay: 0.3 }
+    );
+  }, []);
+
   const signs = [
     '♐', '♑', '♒', '♓', '♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏'
   ];
@@ -65,9 +77,15 @@ const Hero = () => {
       {/* Main Content */}
       <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 w-full h-full">
         <h1 className="font-serif text-[84px] md:text-[96px] leading-[1.05] text-textDark mb-12 flex flex-col items-center tracking-tight">
-          <span className="font-light">The sky the minute</span>
-          <span className="font-light">you were</span>
-          <span className="italic font-medium pr-4 mt-2">born.</span>
+          <span className="overflow-hidden inline-block pb-2">
+            <span ref={el => linesRef.current[0] = el} className="font-light inline-block">The sky the minute</span>
+          </span>
+          <span className="overflow-hidden inline-block pb-2">
+            <span ref={el => linesRef.current[1] = el} className="font-light inline-block">you were</span>
+          </span>
+          <span className="overflow-hidden inline-block pb-2">
+            <span ref={el => linesRef.current[2] = el} className="italic font-medium inline-block pr-4 mt-2">born.</span>
+          </span>
         </h1>
         
         <p className="text-[#645e57] text-[14px] md:text-[15px] font-sans font-light tracking-[0.02em] mb-12 text-center max-w-sm">

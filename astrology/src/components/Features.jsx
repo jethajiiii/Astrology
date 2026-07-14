@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import ElectricBorder from './ElectricBorder';
-import SplitHeading from './SplitHeading';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ScoreRow = ({ score, title, text, isLast }) => (
   <div className={`flex items-start gap-6 px-8 sm:px-10 py-8 ${!isLast ? 'border-b border-[#e6e1d6]' : ''}`}>
@@ -19,8 +22,29 @@ const ScoreRow = ({ score, title, text, isLast }) => (
 );
 
 const Features = () => {
+  const containerRef = useRef(null);
+  const linesRef = useRef([]);
+
+  useEffect(() => {
+    gsap.fromTo(
+      linesRef.current,
+      { y: '110%' },
+      { 
+        y: '0%', 
+        duration: 1.2, 
+        ease: 'expo.out', 
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 80%',
+          once: true
+        }
+      }
+    );
+  }, []);
+
   return (
-    <section className="w-full bg-background py-24 px-6 md:px-12 flex justify-center">
+    <section ref={containerRef} className="w-full bg-background py-24 px-6 md:px-12 flex justify-center">
       <div className="max-w-[1100px] w-full grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
         
         {/* Left Column */}
@@ -28,13 +52,17 @@ const Features = () => {
           <span className="text-[#a8a196] text-[10px] uppercase tracking-[1.5px] font-bold mb-6">
             A real answer, not a horoscope
           </span>
-          <SplitHeading
-            lines={['Your chart,', 'read like a', 'sentence.']}
-            weights={['black', 'light', 'italic']}
-            size="section"
-            trigger="scroll"
-            className="mb-10"
-          />
+          <h2 className="font-sans font-bold text-[60px] lg:text-[72px] leading-[0.85] tracking-tighter uppercase text-textDark flex flex-col items-start mb-10 w-full">
+            <span className="overflow-hidden inline-block pb-2 self-center mr-16">
+              <span ref={el => linesRef.current[0] = el} className="inline-block">FORM.</span>
+            </span>
+            <span className="overflow-hidden inline-block pb-2 self-start -ml-2">
+              <span ref={el => linesRef.current[1] = el} className="inline-block">INTENTION.</span>
+            </span>
+            <span className="overflow-hidden inline-block pb-2 self-end mr-4">
+              <span ref={el => linesRef.current[2] = el} className="inline-block">PRESENCE.</span>
+            </span>
+          </h2>
           <p className="text-[#645e57] text-[15px] font-light leading-relaxed mb-10 max-w-[420px]">
             No jargon, no wheels to decode. Thirteen life areas, each scored and explained — with the exact windows to act. Here's a glimpse of what lands the moment you press reveal.
           </p>
